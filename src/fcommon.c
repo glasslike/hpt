@@ -818,3 +818,21 @@ void writeEchoTossLogEntry(char * areaName)
         }
     }
 }
+
+void writeImportLogEntry(char * areaName)
+{
+    if(areaName && config->importlog)
+    {
+        FILE * f = fopen(config->importlog, "a");
+
+        if(f == NULL)
+        {
+            w_log(LL_ERROR, "Could not open or create ImportLogFile.");
+        }
+        else
+        {
+            fprintf(f, "%s\n", areaName);
+            fclose(f);
+        }
+    }
+}

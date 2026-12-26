@@ -1224,7 +1224,8 @@ This statement cannot be repeated.
 @end table
 
 This statement specifies the file which a tosser fills with the names
-of the areas where echomails has been tossed in.
+of the areas where echomails has been tossed in or posted with
+@code{hpt post}.
 
 This statement cannot be repeated.
 

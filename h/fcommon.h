@@ -107,3 +107,4 @@ char * safe_strdup(const char * src);
 #endif // ifndef _FCOMMON_H
 
 void writeEchoTossLogEntry(char * areaName);
+void writeImportLogEntry(char * areaName);

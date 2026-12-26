@@ -1102,6 +1102,11 @@ void do_posting(struct post_parameters * p, FILE * text, s_message * msg)
         }
     }
 
+    if(p->area->msgbType != MSGTYPE_PASSTHROUGH)
+    {
+        writeImportLogEntry(p->area->areaName);
+    }
+
     w_log(LL_STOP, "End posting");
 } /* do_posting */
 
