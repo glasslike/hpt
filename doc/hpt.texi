@@ -1075,6 +1075,7 @@ majority of the keywords,
 * FileBoxesDir::                directory where link fileBoxes are created
 * HptPerlFile::                 file which contains perl filter functions
 * ImportLog::                   file which contains the names of the areas tossed in
+* UniqueImportLog::             do not repeat an area name already in ImportLog
 * Intab::                       file for recoding incoming msgs
 * MinDiskFreeSpace::            minimum free space on the drive
 * MsgBaseDir::                  base directory of areas
@@ -1213,7 +1214,7 @@ If not specified, perl support will be switched off.
 
 This statement cannot be repeated.
 
-@node ImportLog, Intab, HptPerlFile, Files and Paths
+@node ImportLog, UniqueImportLog, HptPerlFile, Files and Paths
 @subsection ImportLog
 @findex ImportLog
 @table @asis
@@ -1228,7 +1229,23 @@ of the areas where echomails has been tossed in.
 
 This statement cannot be repeated.
 
-@node Intab, MinDiskFreeSpace, ImportLog, Files and Paths
+@node UniqueImportLog, Intab, ImportLog, Files and Paths
+@subsection UniqueImportLog
+@findex UniqueImportLog
+@table @asis
+@item Syntax:
+@code{uniqueImportLog <bool>}
+@item Example:
+@code{uniqueImportLog}
+@end table
+
+If this statement is on, an area name already present in ImportLog
+is not written again. Comparison of area names is case insensitive.
+Default is "off".
+
+This statement cannot be repeated.
+
+@node Intab, MinDiskFreeSpace, UniqueImportLog, Files and Paths
 @subsection Intab
 @findex Intab
 @table @asis
