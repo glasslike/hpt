@@ -3191,7 +3191,7 @@ static void writeImportLog(void)
     }
 
     /*  write importlog */
-    f = fopen(config->importlog, "a");
+    f = fopen(config->importlog, config->uniqueImportLog ? "a+" : "a");
 
     if(f == NULL)
     {
@@ -3204,7 +3204,7 @@ static void writeImportLog(void)
     {
         if(config->netMailAreas[i].imported > 0)
         {
-            fprintf(f, "%s\n", config->netMailAreas[i].areaName);
+            appendImportLogArea(f, config->netMailAreas[i].areaName);
         }
     }
 
@@ -3213,7 +3213,7 @@ static void writeImportLog(void)
         if(config->echoAreas[i].imported > 0 &&
            config->echoAreas[i].msgbType != MSGTYPE_PASSTHROUGH)
         {
-            fprintf(f, "%s\n", config->echoAreas[i].areaName);
+            appendImportLogArea(f, config->echoAreas[i].areaName);
         }
     }
 
@@ -3221,7 +3221,7 @@ static void writeImportLog(void)
     {
         if(config->localAreas[i].imported > 0)
         {
-            fprintf(f, "%s\n", config->localAreas[i].areaName);
+            appendImportLogArea(f, config->localAreas[i].areaName);
         }
     }
     fclose(f);

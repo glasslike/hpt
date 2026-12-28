@@ -108,3 +108,4 @@ char * safe_strdup(const char * src);
 
 void writeEchoTossLogEntry(char * areaName);
 void writeImportLogEntry(char * areaName);
+void appendImportLogArea(FILE * f, char * areaName);

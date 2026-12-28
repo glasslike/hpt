@@ -819,11 +819,49 @@ void writeEchoTossLogEntry(char * areaName)
     }
 }
 
+/*  write area name to importlog */
+void appendImportLogArea(FILE * f, char * areaName)
+{
+    char * line;
+    int found = 0;
+
+    if(f == NULL || areaName == NULL)
+    {
+        return;
+    }
+
+    /*  UniqueImportLog: do not write a name already listed */
+    if(config->uniqueImportLog)
+    {
+        rewind(f);
+
+        while((line = readLine(f)) != NULL)
+        {
+            if(stricmp(line, areaName) == 0)
+            {
+                found = 1;
+            }
+
+            nfree(line);
+        }
+
+        if(found)
+        {
+            return;
+        }
+
+        /*  readLine() leaves the stream at EOF; append needs a seek */
+        fseek(f, 0, SEEK_END);
+    }
+
+    fprintf(f, "%s\n", areaName);
+} /* appendImportLogArea */
+
 void writeImportLogEntry(char * areaName)
 {
     if(areaName && config->importlog)
     {
-        FILE * f = fopen(config->importlog, "a");
+        FILE * f = fopen(config->importlog, config->uniqueImportLog ? "a+" : "a");
 
         if(f == NULL)
         {
@@ -831,7 +869,7 @@ void writeImportLogEntry(char * areaName)
         }
         else
         {
-            fprintf(f, "%s\n", areaName);
+            appendImportLogArea(f, areaName);
             fclose(f);
         }
     }
