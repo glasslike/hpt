@@ -861,7 +861,7 @@ void writeImportLogEntry(char * areaName)
 {
     if(areaName && config->importlog)
     {
-        FILE * f = fopen(config->importlog, "a");
+        FILE * f = fopen(config->importlog, config->uniqueImportLog ? "a+" : "a");
 
         if(f == NULL)
         {
@@ -869,7 +869,7 @@ void writeImportLogEntry(char * areaName)
         }
         else
         {
-            fprintf(f, "%s\n", areaName);
+            appendImportLogArea(f, areaName);
             fclose(f);
         }
     }
